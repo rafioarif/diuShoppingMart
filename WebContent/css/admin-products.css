@@ -1,0 +1,149 @@
+/* Admin View Products — mirror of index (home-products.css)
+   - Pure CSS Grid (auto-fill)
+   - Glassy transparent cards with blur
+   - Reset Bootstrap panel styles under products
+   - Works with grow-from-bottom JS (uses --s, --ty, --o)
+*/
+
+.products-wrap {
+  padding: 20px 0 44px;
+  position: relative;
+  z-index: 2;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Heading (same as index) */
+.products-head { margin: 8px 0 16px; text-align: center; }
+.products-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: .2px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+
+/* GRID */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* If any Bootstrap cols are present, neutralize them inside grid */
+.product-grid [class^="col-"], .product-grid [class*=" col-"] {
+  float: none !important;
+  width: auto !important;
+  padding: 0 !important;
+}
+
+/* Reset Bootstrap panel background/border just in products area */
+.products-wrap .panel,
+.products-wrap .panel-default {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* CARD (aligned to index) */
+.product-card {
+  background: rgba(255,255,255,0.38);      /* slightly transparent glass */
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  overflow: hidden;
+  will-change: transform, opacity;
+
+  /* Grow-from-bottom compatible; defaults = static if JS absent */
+  opacity: var(--o, 1);
+  transform: translateY(var(--ty, 0px)) scale(var(--s, 1));
+  transition:
+    transform .12s ease-out,
+    opacity .12s linear,
+    background-color .2s ease,
+    box-shadow .2s ease;
+}
+.product-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.30);
+  background: rgba(255,255,255,0.44);
+}
+.product-card .panel-body { padding: 14px; }
+
+/* Media */
+.product-media { margin: 0 0 8px; text-align: center; }
+.product-img {
+  max-height: 150px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: inline-block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.22));
+}
+
+/* Title */
+.product-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  margin: 6px 0 6px;
+}
+.product-name a { color: #159144; text-decoration: none; }
+.product-name a:hover { color: #0f7a38; }
+
+/* Description: two-line clamp */
+.product-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1e1e1e;
+  opacity: .9;
+  text-align: center;
+  margin: 0 4px 10px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+/* Meta row + Admin buttons (match index sizing) */
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.product-price {
+  color: #c62828;
+  font-size: 16px;
+  font-weight: 800;
+}
+.product-actions { display: flex; gap: 8px; }
+.product-actions .btn {
+  border: 0;
+  height: 32px;
+  padding: 6px 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.product-actions .btn-default { background: #fff; color: #333; }
+.product-actions .btn-default:hover { background: #f2f2f2; }
+.product-actions .btn-danger { background: #e74c3c; color:#fff; }
+.product-actions .btn-danger:hover { background: #c0392b; }
+
+/* Small screens */
+@media (max-width: 767px) {
+  .product-card .panel-body { padding: 12px; }
+  .product-img { max-height: 140px; }
+  .product-price { font-size: 15px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-card { transition: none !important; transform: none !important; opacity: 1 !important; }
+}

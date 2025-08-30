@@ -1,0 +1,160 @@
+/* ===== Footer (Glassy, Transparent, Responsive) ===== */
+
+.footer-section {
+  /* Slight inset so rounded corners are visible */
+  width: calc(100% - 24px);
+  margin: 80px auto 24px;
+  padding: 28px 0;
+
+  /* Glass look over your animated background */
+  background: rgba(18, 18, 18, 0.58); /* ~0.58 opacity as requested */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft subtle vignette for depth */
+.footer-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 120% at 80% 20%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(120% 120% at 10% 80%, rgba(0,0,0,0.22), transparent 60%);
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* Headings */
+.footer-section h3 {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.28);
+}
+.footer-section p.text-center em {
+  color: #e7f3ff;
+  opacity: 0.9;
+}
+
+/* Left column: contact details */
+.footer-section .col-md-4 p {
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f0f0f0;
+}
+.footer-section .glyphicon {
+  color: #9ee2a1;           /* greenish accent to match hero */
+  opacity: 0.95;
+  font-size: 16px;
+}
+
+/* Form area */
+.footer-section .form-control {
+  background: rgba(255,255,255,0.96);
+  color: #1e1e1e;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  height: 44px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04), 0 6px 16px rgba(0,0,0,0.12);
+  transition: box-shadow .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.footer-section textarea.form-control {
+  min-height: 140px;
+  height: auto;
+  resize: vertical;
+}
+.footer-section .form-control:focus {
+  outline: none;
+  border-color: rgba(255,82,82,0.55); /* match brand accent (red) */
+  box-shadow:
+    0 0 0 3px rgba(255, 82, 82, 0.25),
+    0 10px 24px rgba(0,0,0,0.18);
+}
+
+/* Send button (right aligned) */
+.footer-section .btn.pull-right {
+  background: linear-gradient(135deg, #ff7a59, #ff5252);
+  color: #fff;
+  border: 0;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 22px rgba(255, 82, 82, 0.35);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.footer-section .btn.pull-right:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(255, 82, 82, 0.45);
+  filter: saturate(1.06);
+}
+.footer-section .btn.pull-right:active {
+  transform: translateY(0);
+}
+
+/* Success message styling (overrides inline color) */
+#footerMessage {
+  margin-bottom: 8px;
+  background: rgba(46, 204, 113, 0.15); /* soft green */
+  color: #2ecc71 !important;
+  border: 1px solid rgba(46, 204, 113, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* Layout tweaks */
+.footer-section .row { margin-top: 10px; }
+.footer-section .col-md-8 { padding-top: 6px; }
+.footer-section .col-md-4 { padding-top: 6px; }
+
+/* Divider line between columns on large screens (subtle) */
+@media (min-width: 992px) {
+  .footer-section .col-md-8 {
+    position: relative;
+  }
+  .footer-section .col-md-8::before {
+    content: "";
+    position: absolute;
+    left: -16px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.18), transparent);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 767px) {
+  .footer-section {
+    width: calc(100% - 16px);
+    margin: 48px auto 16px;
+    padding: 20px 0;
+  }
+  .footer-section .col-md-8::before { display: none; }
+  .footer-section .btn.pull-right { width: 100%; border-radius: 10px; }
+}
+
+/* Accessibility focus */
+.footer-section .form-control:focus,
+.footer-section .btn:focus {
+  outline: 2px dashed #ff7a59;
+  outline-offset: 2px;
+}
+
+/* Optional: subtle top separator to visually anchor footer */
+.footer-section::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; top: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.20), transparent);
+  pointer-events: none;
+}

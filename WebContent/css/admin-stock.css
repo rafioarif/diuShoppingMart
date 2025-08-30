@@ -1,0 +1,132 @@
+/* Admin Stock & Shipped — glassy low-opacity tables that show dynamic bg.
+   v2: supports both .page-admin-stock and .page-admin-shipped, and a blue header variant. */
+
+.stock-wrap {
+  padding: 20px 0 44px;
+  position: relative;
+  z-index: 2; /* above animated bg */
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Title styling (match index headings) */
+.stock-title {
+  margin: 8px 0 16px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: .2px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+
+/* Glass wrapper */
+.table-glass {
+  background: rgba(255, 255, 255, 0.20);      /* low opacity for bg visibility */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* Base table */
+.stock-table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #111;
+}
+
+/* Header: default green (Stock) */
+.stock-table thead th {
+  background: rgba(44, 108, 75, 0.85);
+  color: #fff;
+  font-size: 15px;
+  vertical-align: middle;
+  border: 0 !important;
+  padding: 12px 10px;
+}
+
+/* Variant: Shipped page header blue */
+.stock-table.stock-table--shipped thead th {
+  background: rgba(17, 88, 132, 0.88);
+}
+
+/* Body rows */
+.stock-table tbody tr {
+  background: rgba(255, 255, 255, 0.70);
+}
+.stock-table tbody td {
+  border-top: 1px solid rgba(0,0,0,0.06);
+  vertical-align: middle;
+  padding: 10px;
+}
+
+/* Hover */
+.stock-table.table-hover > tbody > tr:hover {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Small image cell */
+.stock-table .stock-img img,
+.stock-img img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  background: rgba(255,255,255,0.65);
+}
+
+/* Buttons */
+.stock-table .btn {
+  height: 30px;
+  padding: 5px 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 0;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.stock-table .btn-danger { background: #e74c3c; color: #fff; }
+.stock-table .btn-danger:hover { background: #c0392b; }
+.stock-table .btn-primary { background: #4a90e2; color: #fff; }
+.stock-table .btn-primary:hover { background: #3b7cc3; }
+
+/* Empty row */
+.stock-table .empty-row td {
+  background: rgba(255,255,255,0.55);
+  color: #333;
+  font-weight: 600;
+  border-top: 0;
+  padding: 18px 10px;
+}
+
+/* Hide only the search box in hero (keep title) for both pages */
+.page-admin-stock .home-hero form,
+.page-admin-stock .home-hero .search,
+.page-admin-stock .hero .search,
+.page-admin-stock .hero form,
+.page-admin-stock .searchbar,
+.page-admin-stock form[role="search"],
+.page-admin-shipped .home-hero form,
+.page-admin-shipped .home-hero .search,
+.page-admin-shipped .hero .search,
+.page-admin-shipped .hero form,
+.page-admin-shipped .searchbar,
+.page-admin-shipped form[role="search"] {
+  display: none !important;
+}
+
+/* Keep hero spacing compact since search is hidden */
+.page-admin-stock .home-hero,
+.page-admin-stock .hero,
+.page-admin-shipped .home-hero,
+.page-admin-shipped .hero {
+  padding-bottom: 12px;
+}
+
+/* Small screens */
+@media (max-width: 767px) {
+  .stock-table thead th { font-size: 14px; padding: 10px 8px; }
+  .stock-table tbody td { padding: 8px; }
+}

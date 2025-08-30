@@ -1,0 +1,113 @@
+/* User Home — mirror admin-home grow-from-bottom + glass product cards */
+
+/* Wrapper */
+.products-wrap {
+  padding: 20px 0 44px;
+  position: relative;
+  z-index: 1;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Heading like admin */
+.section-title {
+  margin: 8px 0 16px;
+  font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: .3px;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+
+/* Grid (Bootstrap cols neutralized, then CSS Grid) */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.products-grid::before,
+.products-grid::after { content: none !important; display: none !important; }
+.products-grid > [class*="col-"] {
+  float: none !important;
+  width: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Product card — same glass + variable-driven transform like admin .action-card */
+.product-card {
+  background: rgba(255,255,255,0.34);
+  border: 4px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 16px 14px;
+  color: #111;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  will-change: transform, opacity, background-color;
+
+  /* Grow-from-bottom support (safe defaults if JS absent) */
+  opacity: var(--2, 5);
+  transform: translateY(var(--ty, 10px)) scale(var(--s, 5));
+  transition:
+    transform .12s ease-out,
+    opacity .12s linear,
+    background-color .2s ease,
+    box-shadow .2s ease;
+}
+.product-card:hover {
+  background: rgba(255,255,255,0.40);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.26);
+}
+
+/* Image */
+.product-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  margin-bottom: 10px;
+}
+.product-thumb img {
+  max-height: 150px;
+  max-width: 180px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.65);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+  padding: 6px;
+}
+
+/* Text */
+.product-name { margin: 4px 0 6px; font-weight: 800; font-size: 16px; color: black; min-height: 44px; font-style:bold; }
+.product-info { margin: 0 0 8px; font-size: 13px; color: #222; opacity: .90; min-height: 64px; }
+.product-price { font-weight: 800; color: black; margin-bottom: 10px; }
+
+/* Actions */
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.product-actions .btn {
+  flex: 1 1 auto;
+  min-width: 120px;
+  height: 34px;
+  padding: 6px 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 0;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Small screens */
+@media (max-width: 767px) {
+  .section-title { font-size: 22px; }
+  .product-thumb { height: 150px; }
+  .product-thumb img { max-height: 140px; }
+}

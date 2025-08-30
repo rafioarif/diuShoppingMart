@@ -1,0 +1,87 @@
+/* Admin Home — same look & feel as index: glassy tiles, blur, grow-from-bottom */
+
+.admin-wrap {
+  padding: 20px 0 44px;
+  position: relative;
+  z-index: 1;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Headings (match index typography color/shadow) */
+.admin-head { margin: 6px 0 16px; text-align: center; }
+.admin-title {
+  margin: 0;
+  font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: .3px;
+  font-size: 26px;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+.admin-subtitle { color:#eaeaea; margin:4px 0 0; }
+
+/* Grid of actions */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Tile cards — glass style aligned with product cards */
+.action-card {
+  display: block;
+  background: rgba(255,255,255,0.34);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 16px 14px;
+  text-align: center;
+  color: #111;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  will-change: transform, opacity, background-color;
+
+  /* Grow-from-bottom support (safe defaults if JS absent) */
+  opacity: var(--2, 5);
+  transform: translateY(var(--ty, 10px)) scale(var(--s, 5));
+  transition:
+    transform .12s ease-out,
+    opacity .12s linear,
+    background-color .2s ease,
+    box-shadow .2s ease;
+}
+.action-card:hover {
+  background: rgba(255,255,255,0.40);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.26);
+}
+
+/* Icon styles */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px; height: 54px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.20);
+}
+.icon-green{ background: linear-gradient(135deg,#2ecc71,#27ae60); }
+.icon-blue{  background: linear-gradient(135deg,#4a90e2,#3b7cc3); }
+.icon-red{   background: linear-gradient(135deg,#e74c3c,#c0392b); }
+.icon-amber{ background: linear-gradient(135deg,#f39c12,#d35400); }
+
+/* Text inside card */
+.card-title { margin: 6px 0 4px; font-weight: 800; font-size: 16px; color: #159144; }
+.card-sub   { margin: 0; font-size: 13px; color: #222; opacity: .90; }
+
+/* Keyboard focus */
+.action-card:focus { outline: 2px dashed #ff7a59; outline-offset: 3px; }
+
+/* Small screens */
+@media (max-width: 767px) {
+  .admin-title { font-size: 24px; }
+  .icon { width: 50px; height: 50px; font-size: 22px; }
+}
